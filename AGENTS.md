@@ -18,6 +18,8 @@ No plugin Windows deste fork, `automaticStreamTunnel` vem ligado por padrão e r
 
 Quando a preparação inicia o túnel, o renderer retoma o gateway preservando a sessão e aguarda `CONNECTION_RESUMED`/`CONNECTION_OPEN` antes de enviar a solicitação da live. Serviço WireSock em execução e esperas fixas não substituem essa confirmação; probes continuam apenas diagnósticos.
 
+Neste fork, instaladores e updater do plugin usam `Maeiro/GoLiveBypass`, incluindo a validação estrita da origem dos manifests e downloads. A primeira release oferece somente o plugin, no canal beta (`-Channel beta`/`--channel beta`); os publishers e updaters da GUI mantêm sua configuração própria.
+
 | Área | Onde começar |
 | --- | --- |
 | GUI Electron/TypeScript/Vite | `golive-gui/package.json`, `golive-gui/electron/main.ts` |

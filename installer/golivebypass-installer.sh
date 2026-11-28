@@ -62,7 +62,7 @@ unset -f _local_probe 2>/dev/null || true
 
 
 
-REPO_RAW="https://raw.githubusercontent.com/bezumiya/GoLiveBypass/main"
+REPO_RAW="https://raw.githubusercontent.com/Maeiro/GoLiveBypass/main"
 # Lista completa das fontes do plugin (native.ts: requiredFilesForPlatform). Faltando uma
 # so, o pnpm build do checkout quebra: native.ts importa vpn-controller/vpn-proton/
 # vpn-linux/update-*. Os binarios dos helpers nao vem por aqui — em Linux eles vao
@@ -2626,7 +2626,7 @@ wait_discord_exit() {
 #   3. backup + rollback - restaura versao anterior se a nova quebrar
 # -----------------------------------------------------------------------------
 
-GITHUB_REPO="bezumiya/GoLiveBypass"
+GITHUB_REPO="Maeiro/GoLiveBypass"
 # API publica do GitHub: 60 req/h por IP, ok para uso interativo. User-Agent
 # obrigatorio pela RFC 7231; sem ele o GitHub responde 403.
 GITHUB_API="https://api.github.com/repos/$GITHUB_REPO"

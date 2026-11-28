@@ -305,8 +305,8 @@ $script:fakeLatestTag = 'v2.0.19'
 function Resolve-LatestStableTag { return $script:fakeLatestTag }
 $fallback = Get-PluginReleaseForChannel stable 3>$null 6>$null
 if ($fallback.Version -eq '2.0.19' -and
-    $fallback.AssetUrl -eq 'https://github.com/bezumiya/GoLiveBypass/releases/download/v2.0.19/goLiveBypass-vencord.zip' -and
-    $fallback.ShaUrl -eq 'https://github.com/bezumiya/GoLiveBypass/releases/download/v2.0.19/goLiveBypass-vencord.zip.sha256') {
+    $fallback.AssetUrl -eq 'https://github.com/Maeiro/GoLiveBypass/releases/download/v2.0.19/goLiveBypass-vencord.zip' -and
+    $fallback.ShaUrl -eq 'https://github.com/Maeiro/GoLiveBypass/releases/download/v2.0.19/goLiveBypass-vencord.zip.sha256') {
     Ok "stable usa a latest do github.com, presa a tag, quando a API falha"
 } else { Bad "stable sem fallback correto: $($fallback | Out-String)" }
 if ($null -eq (Get-PluginReleaseForChannel beta 6>$null)) { Ok "beta nao cai na latest quando a API falha" } else { Bad "beta usou fallback de latest" }

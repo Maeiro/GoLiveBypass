@@ -2,6 +2,7 @@ import fs from "node:fs";
 import ts from "typescript";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { isOfficialPluginManifest, releaseAssetUrl, securePluginUpdateUrl } from "../../goLiveBypass/update-security";
 
 const native = fs.readFileSync(
   path.resolve(process.cwd(), "..", "goLiveBypass", "native.ts"),
@@ -20,8 +21,29 @@ function updateBlock(): string {
 }
 
 describe("updater nativo do plugin", () => {
+  it("aceita releases do fork e recusa downloads do projeto original", () => {
+    const fork = "https://github.com/Maeiro/GoLiveBypass/releases/download/v2.0.20-beta-1/goLiveBypass-vencord.zip";
+    const upstream = fork.replace("Maeiro", "bezumiya");
+    expect(releaseAssetUrl(fork)).toBe(fork);
+    expect(releaseAssetUrl(upstream)).toBeNull();
+    expect(securePluginUpdateUrl("https://api.github.com/repos/Maeiro/GoLiveBypass/releases?per_page=20"))
+      .toContain("/repos/Maeiro/GoLiveBypass/releases");
+    expect(() => securePluginUpdateUrl("https://api.github.com/repos/bezumiya/GoLiveBypass/releases?per_page=20"))
+      .toThrow("origem oficial");
+  });
+
+  it("exige que o pacote declare a identidade do fork", () => {
+    const manifest = {
+      name: "GoLiveBypass",
+      updater: { type: "github", id: "Maeiro/GoLiveBypass", assetName: "goLiveBypass-vencord.zip" },
+    };
+    expect(isOfficialPluginManifest(manifest, "goLiveBypass-vencord.zip")).toBe(true);
+    expect(isOfficialPluginManifest({ ...manifest, updater: { ...manifest.updater, id: "bezumiya/GoLiveBypass" } }, "goLiveBypass-vencord.zip"))
+      .toBe(false);
+  });
+
   it("consulta a coleção de releases e seleciona pelo canal", () => {
-    expect(native).toContain("/repos/bezumiya/GoLiveBypass/releases?per_page=20");
+    expect(native).toContain("/repos/Maeiro/GoLiveBypass/releases?per_page=20");
     expect(native).not.toContain("/repos/pdl-clay/GoLiveBypass/releases/latest");
     expect(native).toContain("choosePluginRelease(candidates, currentVersion, channel)");
     expect(native).toContain("if (release.draft === true");

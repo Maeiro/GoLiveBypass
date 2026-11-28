@@ -5,8 +5,8 @@ faz e como sair dos erros de rede/DNS que travam o `go build` no meio. As receit
 em Arch/CachyOS (build completo até o AppImage) e escritas para valer também em NixOS e Void
 Linux, onde o toolchain não vem pronto.
 
-Os pacotes deste fork serão disponibilizados nas [releases](https://github.com/Maeiro/GoLiveBypass/releases).
-Enquanto não houver pacotes publicados, compile o código deste fork com os passos abaixo.
+As [releases deste fork](https://github.com/Maeiro/GoLiveBypass/releases) oferecem o plugin.
+Para usar a GUI Windows/Linux deste fork, compile o código com os passos abaixo.
 Se o seu caminho é o plugin do Equicord/Vencord, use
 [`goLiveBypass/COMO-INSTALAR.md`](../goLiveBypass/COMO-INSTALAR.md) — **não precisa de Go**: o zip
 da release já traz os binários do helper.

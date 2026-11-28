@@ -215,7 +215,7 @@ test("os módulos de canal e origem continuam ligados ao repositório oficial", 
     assert.match(channelSource, /export function choosePluginRelease/);
     assert.match(channelSource, /channel === "stable" && isPrerelease/);
     assert.match(channelSource, /compareParsedPluginVersions\(version, currentVersion\) <= 0/);
-    assert.match(securitySource, /const OFFICIAL_UPDATE_REPOSITORY = "bezumiya\/GoLiveBypass"/);
+    assert.match(securitySource, /const OFFICIAL_UPDATE_REPOSITORY = "Maeiro\/GoLiveBypass"/);
     assert.match(securitySource, /metadata\.id === OFFICIAL_UPDATE_REPOSITORY/);
     assert.match(nativeSource, /releaseAssetUrl\(/);
     assert.match(nativeSource, /isCompatiblePluginManifest\(manifest, PLUGIN_ASSET\)/);

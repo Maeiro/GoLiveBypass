@@ -1,9 +1,10 @@
 # GoLiveBypass — Bypass do Go Live no Discord (Brasil)
 
 Este é o fork [Maeiro/GoLiveBypass](https://github.com/Maeiro/GoLiveBypass).
-As alterações do túnel automático estão no plugin deste fork. Enquanto não houver
-pacotes nas [releases do fork](https://github.com/Maeiro/GoLiveBypass/releases),
-instale o plugin pelo código-fonte seguindo os comandos abaixo.
+As alterações do túnel automático estão no plugin deste fork, disponível na
+[pré-release v2.0.20-beta-1](https://github.com/Maeiro/GoLiveBypass/releases/tag/v2.0.20-beta-1).
+Use os comandos abaixo com o canal beta para instalar o pacote publicado.
+A release contém o plugin; os aplicativos GUI precisam ser compilados do código-fonte.
 
 <p align="center">
   <a href="https://golivebypass.dev/"><img src="https://img.shields.io/badge/🌐_Site_oficial-golivebypass.dev-5865F2?style=for-the-badge" alt="Site oficial"></a>
@@ -189,24 +190,14 @@ O pacote do plugin contém o código do renderer, o controlador WireGuard/WireSo
 Proton e o `proton-confgen.exe` x64 nos releases. Ele não usa a GUI Electron, não modifica o
 `app.asar` e não lê o estado de rede do standalone.
 
-### Preparar o código do fork
+### Instalar a pré-release do fork
 
-Clone o fork uma vez na pasta de sua preferência e mantenha o terminal nessa pasta:
-
-```sh
-git clone https://github.com/Maeiro/GoLiveBypass.git
-```
-
-Os comandos seguintes usam `GoLiveBypass/goLiveBypass` desse checkout como fonte
-do plugin. Se já o clonou em outro lugar, ajuste `-PluginSource` (Windows) ou
-`--plugin-source` (Linux) para essa pasta. `-Source`/`--source` aponta para o
-checkout do Vencord/Equicord e tem outra finalidade.
-
-Sem indicar a fonte local, o instalador ainda busca pacotes do projeto original.
-O helper Proton do Windows também é obtido desse projeto, com validação de SHA-256,
-quando não está presente no checkout do fork.
-O updater do plugin também segue o projeto original. Desative **Atualização
-automática** nas configurações do GoLiveBypass para manter esta versão do fork.
+Os instaladores e o updater do plugin consultam as releases de
+`Maeiro/GoLiveBypass`. Os comandos abaixo selecionam o canal **Beta** e baixam o
+ZIP publicado com validação de SHA-256, sem precisar clonar este repositório.
+No Windows, o Discord precisa estar instalado. Se faltar Git ou Node, o instalador
+oferece instalá-los pelo winget; quando pedir, abra outro PowerShell e repita o
+comando. O Vencord/Equicord e o plugin são preparados pelo instalador.
 
 ### Abrir o instalador
 
@@ -219,13 +210,13 @@ por **setas** (ou `j`/`k`), **Enter** para escolher, **Esc** para sair, e mouse.
 integrado do VS Code — todos suportam ANSI):
 
 ```powershell
-irm https://raw.githubusercontent.com/Maeiro/GoLiveBypass/main/installer/GoLiveBypass-Installer.ps1 -OutFile $env:TEMP\glb.ps1; powershell -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\glb.ps1" -PluginSource "$PWD\GoLiveBypass\goLiveBypass"
+irm https://raw.githubusercontent.com/Maeiro/GoLiveBypass/main/installer/GoLiveBypass-Installer.ps1 -OutFile $env:TEMP\glb.ps1; powershell -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\glb.ps1" -Channel beta
 ```
 
 **Linux**, em qualquer shell (bash, zsh, fish, sh, dash, ksh):
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/Maeiro/GoLiveBypass/main/installer/golivebypass-installer.sh -o /tmp/glb.sh && chmod +x /tmp/glb.sh && /tmp/glb.sh --plugin-source "$PWD/GoLiveBypass/goLiveBypass"
+curl -fsSL https://raw.githubusercontent.com/Maeiro/GoLiveBypass/main/installer/golivebypass-installer.sh -o /tmp/glb.sh && chmod +x /tmp/glb.sh && /tmp/glb.sh --channel beta
 ```
 
 Os dois abrem a TUI completa. Se você já tem Equicord ou Vencord clonado em algum
@@ -240,23 +231,23 @@ diretamente. O instalador faz tudo sem perguntar nada:
 **Windows:**
 
 ```powershell
-irm https://raw.githubusercontent.com/Maeiro/GoLiveBypass/main/installer/GoLiveBypass-Installer.ps1 -OutFile $env:TEMP\glb.ps1; powershell -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\glb.ps1" -Mode Install -Mod Vencord -Yes -PluginSource "$PWD\GoLiveBypass\goLiveBypass"
+irm https://raw.githubusercontent.com/Maeiro/GoLiveBypass/main/installer/GoLiveBypass-Installer.ps1 -OutFile $env:TEMP\glb.ps1; powershell -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\glb.ps1" -Mode Install -Mod Vencord -Yes -Channel beta
 ```
 
 **Linux:**
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/Maeiro/GoLiveBypass/main/installer/golivebypass-installer.sh -o /tmp/glb.sh && chmod +x /tmp/glb.sh && /tmp/glb.sh --install --mod vencord --yes --plugin-source "$PWD/GoLiveBypass/goLiveBypass"
+curl -fsSL https://raw.githubusercontent.com/Maeiro/GoLiveBypass/main/installer/golivebypass-installer.sh -o /tmp/glb.sh && chmod +x /tmp/glb.sh && /tmp/glb.sh --install --mod vencord --yes --channel beta
 ```
 
 Para apontar para um checkout que você já tem clonado (em vez de baixar tudo):
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\glb.ps1" -Source "C:\caminho\do\Vencord" -Mod Vencord -Yes -PluginSource "$PWD\GoLiveBypass\goLiveBypass"
+powershell -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\glb.ps1" -Source "C:\caminho\do\Vencord" -Mod Vencord -Yes -Channel beta
 ```
 
 ```sh
-/tmp/glb.sh --source ~/Vencord --mod vencord --install --yes --plugin-source "$PWD/GoLiveBypass/goLiveBypass"
+/tmp/glb.sh --source ~/Vencord --mod vencord --install --yes --channel beta
 ```
 
 > **Por que não `& ([scriptblock]::Create((irm ...)))`?** O instalador PowerShell tem
@@ -279,14 +270,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\glb.ps1" -Source 
 ### Baixando o arquivo
 
 **Windows:** use o comando PowerShell ao final desta seção para baixar o `.ps1`
-do fork e executar com `-PluginSource` apontando para o checkout clonado acima.
+do fork e executar no canal beta.
 
 **Linux:**
 
 ```bash
 curl -fsSLO https://raw.githubusercontent.com/Maeiro/GoLiveBypass/main/installer/golivebypass-installer.sh
 chmod +x golivebypass-installer.sh
-./golivebypass-installer.sh --plugin-source "$PWD/GoLiveBypass/goLiveBypass"
+./golivebypass-installer.sh --channel beta
 ```
 
 Ao abrir, ele mostra o que encontrou e um menu:
@@ -312,7 +303,7 @@ Escolhendo instalar, ele pergunta duas coisas: **onde** (usar o mod que já est�
 
 ```powershell
 irm https://raw.githubusercontent.com/Maeiro/GoLiveBypass/main/installer/GoLiveBypass-Installer.ps1 -OutFile GoLiveBypass-Installer.ps1
-powershell -ExecutionPolicy Bypass -File .\GoLiveBypass-Installer.ps1 -PluginSource "$PWD\GoLiveBypass\goLiveBypass"
+powershell -ExecutionPolicy Bypass -File .\GoLiveBypass-Installer.ps1 -Channel beta
 ```
 
 Ele tenta descobrir onde está o seu checkout **lendo a própria injeção do Discord**. Se o mod foi instalado a partir de um pacote sem o checkout fonte, a instalação é interrompida sem alterar `app.asar` ou `_app.asar`; nesse caso, use `-Source` apontando para o checkout original.
@@ -329,19 +320,19 @@ A descoberta é automática e roda em milissegundos: primeiro lê a injeção do
 Outros modos:
 
 ```powershell
-.\GoLiveBypass-Installer.ps1 -Source C:\caminho\do\Equicord -PluginSource "$PWD\GoLiveBypass\goLiveBypass"  # aponta o checkout na mão
-.\GoLiveBypass-Installer.ps1 -Mod Vencord -PluginSource "$PWD\GoLiveBypass\goLiveBypass"  # escolhe o mod sem a tela
-.\GoLiveBypass-Installer.ps1 -Yes -PluginSource "$PWD\GoLiveBypass\goLiveBypass"  # sem perguntas, para automação
-.\GoLiveBypass-Installer.ps1 -Mode Install -PluginSource "$PWD\GoLiveBypass\goLiveBypass"  # instala direto, sem menu
+.\GoLiveBypass-Installer.ps1 -Source C:\caminho\do\Equicord -Channel beta  # aponta o checkout na mão
+.\GoLiveBypass-Installer.ps1 -Mod Vencord -Channel beta  # escolhe o mod sem a tela
+.\GoLiveBypass-Installer.ps1 -Yes -Channel beta  # sem perguntas, para automação
+.\GoLiveBypass-Installer.ps1 -Mode Install -Channel beta  # instala direto, sem menu
 .\GoLiveBypass-Installer.ps1 -Mode Uninstall                  # remove o plugin e recompila
 .\GoLiveBypass-Installer.ps1 -Mode Restore                    # remove o plugin e preserva a injeção do mod
 ```
 
 ```bash
-./golivebypass-installer.sh --source ~/Equicord --plugin-source "$PWD/GoLiveBypass/goLiveBypass"   # aponta o checkout na mão
-./golivebypass-installer.sh --mod vencord --plugin-source "$PWD/GoLiveBypass/goLiveBypass"   # escolhe o mod sem a tela
-./golivebypass-installer.sh --yes --plugin-source "$PWD/GoLiveBypass/goLiveBypass"   # sem perguntas, para automação
-./golivebypass-installer.sh --install --plugin-source "$PWD/GoLiveBypass/goLiveBypass"   # instala direto, sem menu
+./golivebypass-installer.sh --source ~/Equicord --channel beta   # aponta o checkout na mão
+./golivebypass-installer.sh --mod vencord --channel beta   # escolhe o mod sem a tela
+./golivebypass-installer.sh --yes --channel beta   # sem perguntas, para automação
+./golivebypass-installer.sh --install --channel beta   # instala direto, sem menu
 ./golivebypass-installer.sh --uninstall           # remove o plugin e recompila
 ./golivebypass-installer.sh --restore             # remove o plugin e preserva a injeção do mod
 ```

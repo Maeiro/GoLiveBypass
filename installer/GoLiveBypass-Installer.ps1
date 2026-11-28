@@ -70,7 +70,7 @@ $ErrorActionPreference = 'Stop'
 # recusado, e nesse caso nao ha o que fazer aqui: o proprio .bat ja abre com -ExecutionPolicy Bypass.
 try { Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force } catch { }
 
-$RepoRaw = 'https://raw.githubusercontent.com/bezumiya/GoLiveBypass/main'
+$RepoRaw = 'https://raw.githubusercontent.com/Maeiro/GoLiveBypass/main'
 $PluginFiles = @(
     'goLiveBypass/index.tsx',
     'goLiveBypass/native.ts',
@@ -2469,7 +2469,7 @@ function Show-MainMenu {
 # SHA-256 contra o asset companion .sha256).
 # -----------------------------------------------------------------------------
 
-$GitHubRepo = 'bezumiya/GoLiveBypass'
+$GitHubRepo = 'Maeiro/GoLiveBypass'
 $GitHubApi  = "https://api.github.com/repos/$GitHubRepo"
 
 function Get-LatestBetaHelperAsset {
