@@ -1,5 +1,11 @@
 # GoLiveBypass — plugin do Vencord/Equicord
 
+Este fork foi criado para oferecer **Automatic Stream Tunnel** no Windows e
+evitar a latência da VPN nas calls do Discord. A opção vem **ativada por padrão**:
+liga o túnel ao iniciar ou assistir a uma live e o desliga cinco segundos após
+as conexões de mídia ficarem prontas, sem reiniciar o Discord. A call volta à
+conexão direta enquanto a live permanece conectada.
+
 Este zip traz os arquivos fonte do plugin (`index.tsx`, `native.ts`, `stability.ts`,
 `vpn-*.ts` e `manifest.json`) e o helper x64 do Windows
 (`bin/win32-x64/proton-confgen.exe`), que não tem equivalente embutido. No Linux o pacote

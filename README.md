@@ -1,7 +1,16 @@
-# GoLiveBypass — Bypass do Go Live no Discord (Brasil)
+# GoLiveBypass — Túnel automático para lives no Discord
 
-Este é o fork [Maeiro/GoLiveBypass](https://github.com/Maeiro/GoLiveBypass).
-As alterações do túnel automático estão no plugin deste fork, disponível na
+O propósito deste fork, [Maeiro/GoLiveBypass](https://github.com/Maeiro/GoLiveBypass),
+é oferecer **Automatic Stream Tunnel** no plugin Windows para evitar a latência
+que manter a VPN ligada acrescenta às calls do Discord.
+
+Ao iniciar sua transmissão ou entrar na live de outra pessoa, o plugin ativa a
+VPN automaticamente com a configuração salva. Cinco segundos após as conexões
+de mídia ficarem prontas, desliga o túnel sem reiniciar o Discord. Assim, a call
+volta à conexão direta enquanto a live permanece conectada. A opção vem
+**ativada por padrão** neste fork.
+
+O plugin está disponível na
 [pré-release v2.0.20-beta-1](https://github.com/Maeiro/GoLiveBypass/releases/tag/v2.0.20-beta-1).
 Use os comandos abaixo com o canal beta para instalar o pacote publicado.
 A release contém o plugin; os aplicativos GUI precisam ser compilados do código-fonte.
