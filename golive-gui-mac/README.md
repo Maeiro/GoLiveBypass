@@ -10,8 +10,11 @@ só para o tráfego do Discord. DMG **universal**: Apple Silicon e Intel.
 
 ## Instalação
 
+O fork ainda não tem pacotes publicados. Para usar seu código agora, siga a seção
+[Build](#build). Os passos abaixo se aplicam quando houver uma release do fork.
+
 1. Baixe o `GoLiveBypass-macos-<versão>-universal.dmg` nas
-   [releases `macos-v*`](https://github.com/bezumiya/GoLiveBypass/releases?q=macos-v&expanded=true)
+   [releases `macos-v*`](https://github.com/Maeiro/GoLiveBypass/releases?q=macos-v&expanded=true)
    e confira o `.sha256` publicado ao lado.
 2. Abra o DMG e arraste **GoLiveBypass.app** para `/Applications`.
 3. O app não é notarizado. Se o macOS bloquear com "desenvolvedor desconhecido":

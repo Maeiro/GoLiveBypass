@@ -59,6 +59,9 @@ Windows; GUI, Linux e macOS mantêm o comportamento anterior.
 
 ## Atualizações do plugin
 
+Neste fork, desative **Atualização automática** nas configurações do GoLiveBypass
+para manter as alterações locais: o updater ainda consulta o projeto original.
+
 O plugin tem um updater próprio, separado do updater da GUI e do standalone. Ele consulta
 as releases do repositório do projeto e instala somente o asset
 `goLiveBypass-vencord.zip`, acompanhado de `goLiveBypass-vencord.zip.sha256`.
@@ -135,24 +138,33 @@ polkit no desktop, o próprio `pkexec` será aberto em um terminal nativo dispon
 fazer a mesma solicitação. Cancelar ou fechar o diálogo não cria namespace/interface nem
 encerra o Discord. O plugin não amplia o túnel para os demais aplicativos.
 
-O instalador do plugin existe nos dois sistemas e entrega a linha beta:
+Para instalar o código deste fork, clone-o uma vez e execute os comandos abaixo
+na mesma pasta em que ficou o diretório `GoLiveBypass`:
+
+```sh
+git clone https://github.com/Maeiro/GoLiveBypass.git
+```
+
+O argumento `-PluginSource`/`--plugin-source` seleciona explicitamente a pasta do
+plugin no fork; ajuste-o se já clonou o repositório em outro caminho.
 
 ```powershell
 # Windows (PowerShell)
-irm https://raw.githubusercontent.com/bezumiya/GoLiveBypass/main/installer/GoLiveBypass-Installer.ps1 -OutFile $env:TEMP\glb-beta.ps1
-powershell -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\glb-beta.ps1" -Mode Install -Mod Vencord -Yes
+irm https://raw.githubusercontent.com/Maeiro/GoLiveBypass/main/installer/GoLiveBypass-Installer.ps1 -OutFile $env:TEMP\glb-beta.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\glb-beta.ps1" -Mode Install -Mod Vencord -Yes -PluginSource "$PWD\GoLiveBypass\goLiveBypass"
 ```
 
 ```sh
 # Linux
-curl -fsSL https://raw.githubusercontent.com/bezumiya/GoLiveBypass/main/installer/golivebypass-installer.sh -o /tmp/glb-beta.sh && chmod +x /tmp/glb-beta.sh && /tmp/glb-beta.sh --install --mod vencord --yes
+curl -fsSL https://raw.githubusercontent.com/Maeiro/GoLiveBypass/main/installer/golivebypass-installer.sh -o /tmp/glb-beta.sh && chmod +x /tmp/glb-beta.sh && /tmp/glb-beta.sh --install --mod vencord --yes --plugin-source "$PWD/GoLiveBypass/goLiveBypass"
 ```
 
-Os dois abrem com o aviso de beta e baixam o pacote da release (`goLiveBypass-vencord.zip`)
-conferindo o **SHA-256** publicado antes de extrair; não copiam arquivos soltos da `main`, que
-pode estar atrás da tag. O Windows baixa também o helper Proton x64 da beta mais recente, com
-validação de SHA-256 contra o manifesto publicado. O standalone não é alterado por esse
-caminho — ele segue pausado.
+Os dois abrem com o aviso de beta e copiam o plugin da fonte local indicada.
+Baixar apenas o instalador pelo fork, sem indicar a fonte local, ainda seleciona
+pacotes das releases do projeto original. O fork ainda não tem releases próprias.
+No Windows, quando o checkout não traz o helper Proton x64, o instalador obtém o
+binário do projeto original e valida seu SHA-256 contra o manifesto publicado.
+O standalone não é alterado por esse caminho — ele segue pausado.
 
 Para usar o modo Proton, informe o usuário e a senha na seção da VPN. O CAPTCHA, quando
 solicitado, abre em uma janela isolada; a sessão fica na pasta privada indicada acima e
@@ -201,7 +213,7 @@ Se o cliente ainda não abrir, o caminho manual é o mesmo passo: com o cliente 
 
 O README do projeto tem o passo a passo detalhado (com prints de erro
 comuns) na seção **"Instalação: passo a passo completo"**:
-https://github.com/bezumiya/GoLiveBypass#instala%C3%A7%C3%A3o-passo-a-passo-completo
+https://github.com/Maeiro/GoLiveBypass#instala%C3%A7%C3%A3o-passo-a-passo-completo
 
 ## Já tenho o Vencord instalado pelo instalador oficial — e agora?
 

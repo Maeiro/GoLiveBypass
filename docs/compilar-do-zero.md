@@ -5,7 +5,8 @@ faz e como sair dos erros de rede/DNS que travam o `go build` no meio. As receit
 em Arch/CachyOS (build completo até o AppImage) e escritas para valer também em NixOS e Void
 Linux, onde o toolchain não vem pronto.
 
-Se você só quer usar o app, baixe a [última release](https://github.com/bezumiya/GoLiveBypass/releases/latest).
+Os pacotes deste fork serão disponibilizados nas [releases](https://github.com/Maeiro/GoLiveBypass/releases).
+Enquanto não houver pacotes publicados, compile o código deste fork com os passos abaixo.
 Se o seu caminho é o plugin do Equicord/Vencord, use
 [`goLiveBypass/COMO-INSTALAR.md`](../goLiveBypass/COMO-INSTALAR.md) — **não precisa de Go**: o zip
 da release já traz os binários do helper.
@@ -117,7 +118,7 @@ go version
 ## Build passo a passo
 
 ```sh
-git clone https://github.com/bezumiya/GoLiveBypass.git
+git clone https://github.com/Maeiro/GoLiveBypass.git
 cd GoLiveBypass/golive-gui
 
 npm ci                  # instala o node_modules e baixa o runtime do Electron
@@ -399,6 +400,6 @@ boot.kernelModules = [ "wireguard" "tun" ];
 
 ```sh
 sudo <instale git, node 22, go 1.26.6+>   # veja a tabela por distro
-git clone https://github.com/bezumiya/GoLiveBypass.git && cd GoLiveBypass/golive-gui
+git clone https://github.com/Maeiro/GoLiveBypass.git && cd GoLiveBypass/golive-gui
 npm ci && npm run build:linux             # dist-app/GoLiveBypass-<versão>.AppImage
 ```
