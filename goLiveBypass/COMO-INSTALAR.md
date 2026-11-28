@@ -1,10 +1,17 @@
 # GoLiveBypass — plugin do Vencord/Equicord
 
-Este fork foi criado para oferecer **Automatic Stream Tunnel** no Windows e
+Este fork foi criado para oferecer **Automatic Stream Tunnel (AST)** no Windows x64 e
 evitar a latência da VPN nas calls do Discord. A opção vem **ativada por padrão**:
 liga o túnel ao iniciar ou assistir a uma live e o desliga cinco segundos após
 as conexões de mídia ficarem prontas, sem reiniciar o Discord. A call volta à
 conexão direta enquanto a live permanece conectada.
+
+**O AST foi validado em uso real somente no Vencord para Windows x64.**
+O Equicord no Windows x64 compartilha o código do plugin, mas ainda não foi
+validado; a compatibilidade com o Vesktop também não foi confirmada.
+O AST **não foi implementado no plugin Linux, nas GUIs Windows/Linux/macOS
+nem no standalone**. A disponibilidade do plugin ou da VPN nessas variantes
+não significa que elas tenham o túnel automático.
 
 Este zip traz os arquivos fonte do plugin (`index.tsx`, `native.ts`, `stability.ts`,
 `vpn-*.ts` e `manifest.json`) e o helper x64 do Windows

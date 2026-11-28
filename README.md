@@ -1,7 +1,7 @@
 # GoLiveBypass — Túnel automático para lives no Discord
 
 O propósito deste fork, [Maeiro/GoLiveBypass](https://github.com/Maeiro/GoLiveBypass),
-é oferecer **Automatic Stream Tunnel** no plugin Windows para evitar a latência
+é oferecer **Automatic Stream Tunnel (AST)** no plugin Windows x64 para evitar a latência
 que manter a VPN ligada acrescenta às calls do Discord.
 
 Ao iniciar sua transmissão ou entrar na live de outra pessoa, o plugin ativa a
@@ -9,6 +9,19 @@ VPN automaticamente com a configuração salva. Cinco segundos após as conexõe
 de mídia ficarem prontas, desliga o túnel sem reiniciar o Discord. Assim, a call
 volta à conexão direta enquanto a live permanece conectada. A opção vem
 **ativada por padrão** neste fork.
+
+**Compatibilidade do AST nesta release:**
+
+| Variante | Situação do AST |
+|---|---|
+| **Plugin Vencord — Windows x64** | **Implementado e validado em uso real** |
+| Plugin Equicord — Windows x64 | Compartilha o código do plugin, mas ainda não foi validado em uso real |
+| Plugin no Vesktop | Ainda não validado; compatibilidade com AST não confirmada |
+| Plugin no Linux | AST não implementado |
+| GUI Windows/Linux/macOS e standalone | AST não implementado |
+
+O suporte geral ao GoLiveBypass em outras variantes não implica suporte ao AST.
+A compatibilidade confirmada do AST é **Vencord no Windows x64**.
 
 O plugin está disponível na
 [pré-release v2.0.20-beta-1](https://github.com/Maeiro/GoLiveBypass/releases/tag/v2.0.20-beta-1).
