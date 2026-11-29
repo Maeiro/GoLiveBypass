@@ -5,8 +5,8 @@ O propósito deste fork, [Maeiro/GoLiveBypass](https://github.com/Maeiro/GoLiveB
 que manter a VPN ligada acrescenta às calls do Discord.
 
 Ao iniciar sua transmissão ou entrar na live de outra pessoa, o plugin ativa a
-VPN automaticamente com a configuração salva. Cinco segundos após as conexões
-de mídia ficarem prontas, desliga o túnel sem reiniciar o Discord. Assim, a call
+VPN automaticamente com a configuração salva. Após um segundo com as conexões
+de mídia prontas, solicita o desligamento do túnel sem reiniciar o Discord. Assim, a call
 volta à conexão direta enquanto a live permanece conectada. A opção vem
 **ativada por padrão** neste fork.
 
@@ -27,6 +27,9 @@ O plugin está disponível na
 [pré-release v2.0.20-beta-1](https://github.com/Maeiro/GoLiveBypass/releases/tag/v2.0.20-beta-1).
 Use os comandos abaixo com o canal beta para instalar o pacote publicado.
 A release contém o plugin; os aplicativos GUI precisam ser compilados do código-fonte.
+
+A margem de 1 s está no código atual da `main`. A pré-release `v2.0.20-beta-1`
+ainda usa 5 s; para testar a alteração agora, instale pela fonte local.
 
 <p align="center">
   <a href="https://golivebypass.dev/"><img src="https://img.shields.io/badge/🌐_Site_oficial-golivebypass.dev-5865F2?style=for-the-badge" alt="Site oficial"></a>

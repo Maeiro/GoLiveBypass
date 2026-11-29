@@ -2,8 +2,8 @@
 
 Este fork foi criado para oferecer **Automatic Stream Tunnel (AST)** no Windows x64 e
 evitar a latência da VPN nas calls do Discord. A opção vem **ativada por padrão**:
-liga o túnel ao iniciar ou assistir a uma live e o desliga cinco segundos após
-as conexões de mídia ficarem prontas, sem reiniciar o Discord. A call volta à
+liga o túnel ao iniciar ou assistir a uma live e solicita seu desligamento após
+um segundo com as conexões de mídia prontas, sem reiniciar o Discord. A call volta à
 conexão direta enquanto a live permanece conectada.
 
 **O AST foi validado em uso real somente no Vencord para Windows x64.**
@@ -56,11 +56,16 @@ do GoLiveBypass. Com a conta Proton ou o arquivo WireGuard já configurado, tran
 ou assista a uma live normalmente: o plugin inicia o túnel automaticamente antes
 de cada nova transmissão ou entrada em uma live, inclusive após reabrir o Discord.
 Quando o túnel é iniciado, retoma a sessão de conexão do Discord e aguarda sua
-confirmação antes de solicitar a live. Espera cinco segundos com todas as conexões
+confirmação antes de solicitar a live. Espera um segundo com todas as conexões
 de mídia solicitadas prontas e pausa o túnel
 sem reiniciar o Discord. Isso também vale quando você transmite e assiste ao mesmo
 tempo. A conexão direta permanece entre lives. A primeira preparação pode pedir
 autorização do Windows para controlar o serviço WireSock.
+
+Esse segundo é a margem de estabilidade antes de solicitar a pausa; o tempo que
+o Windows leva para parar o serviço é uma etapa adicional.
+Essa margem de 1 s está na `main`; a release `v2.0.20-beta-1` ainda usa 5 s.
+Para testar a mudança agora, use `-PluginSource`/`--plugin-source` com a fonte atual.
 
 Os toasts do AST avisam quando a VPN está sendo preparada para transmitir ou
 assistir, quando a conexão da live é solicitada e quando o túnel foi desligado
